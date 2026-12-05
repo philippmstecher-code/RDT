@@ -74,7 +74,7 @@ def panel_design(ax):
     for g, cells in enumerate(perm):
         rand[cells] = g
     fine_cols = plt.get_cmap("YlOrBr")(np.linspace(0.25, 0.85, 15))
-    tasks = [("true superclasses", "20 labels", lambda r, c: BLUE[[0, 2, 1][r]], BT[0],
+    tasks = [("original superclasses", "20 labels", lambda r, c: BLUE[[0, 2, 1][r]], BT[0],
               "builds the coarse\nstructure"),
              ("random groups", "20 labels", lambda r, c: BLUE[[0, 2, 1][rand[r * 5 + c]]], BT[1],
               "tests whether the\nimages carry it"),
@@ -103,7 +103,7 @@ def panel_design(ax):
     ax.annotate("", xy=(xf - 0.2, 1.75), xytext=(xf - 2.6, 1.75),
                 arrowprops=dict(arrowstyle="-|>", color=GREYS[1], lw=1.0, mutation_scale=8))
     ax.text(xf - 1.4, 1.95, "new\nclassifier", ha="center", va="bottom", fontsize=6, color=GREYS[1], linespacing=1.0)
-    ax.text((-3.0 + xf + 5 * cs) / 2, -1.15, "Each network is pre-trained on one of the three tasks (20 epochs; the true superclasses "
+    ax.text((-3.0 + xf + 5 * cs) / 2, -1.15, "Each network is pre-trained on one of the three tasks (20 epochs; the original superclasses "
             "also 5–30), then its classifier is replaced and it learns the 100 fine classes for the rest of training.",
             ha="center", va="top", fontsize=6, color=GREYS[1])
     ax.set_xlim(-3.0, xf + 5 * cs + 0.3); ax.set_ylim(-1.75, top + 1.3)
@@ -200,7 +200,7 @@ def panel_dose(axh, axc):
             axc.text(k - 1.0, v.mean() + 2.5, f"{v.mean():.0f}%", fontsize=6, color=BT[0], ha="right", va="bottom")
         else:
             axc.plot([0], [v.mean()], "o", ms=4, color=ns.SCRATCH_STYLE["color"], zorder=4)
-        rows += [dict(measure="RDT features selective for the true superclasses at the switch (% of alive)",
+        rows += [dict(measure="RDT features selective for the original superclasses at the switch (% of alive)",
                       source="controlled", pretrain_epochs=k, seed=s, value=x) for s, x in zip(E.SEEDS_RDT, v)]
     axc.set_ylim(-2, 36); axc.set_yticks([0, 15, 30]); axc.set_ylabel("Coarse features\n(RDT, %)")
     for a in (axh, axc):
@@ -215,11 +215,11 @@ def panel_tasks(axc, axh):
               switch_census(CENSUS, "sc_true_K20", 20, "census_genuine")]
     own = switch_census(CENSUS, "sc_rand_K20", 20, "census_imp_genuine")
     lead = [np.array([E.lead1(a, s) for s in SEEDS]) for a in ("sc_blind", "sc_rand", "sc_true")]
-    tasks = ("superclass-blind task", "random groups", "true superclasses")
+    tasks = ("superclass-blind task", "random groups", "original superclasses")
     rows = []
     for ax, vals, ramp, txt, fmt, seeds, meas in (
             (axc, census, BLUE, BT, "{:.0f}%", E.SEEDS_RDT,
-             "RDT features selective for the true superclasses at the switch (% of alive)"),
+             "RDT features selective for the original superclasses at the switch (% of alive)"),
             (axh, lead, AMBER, AT, "{:.1f}", SEEDS, "head start (epochs)")):
         for i, (v, sty) in enumerate(zip(vals, ("open", "hatch", "fill"))):
             c = ramp[[2, 1, 0][i]]
@@ -233,14 +233,14 @@ def panel_tasks(axc, axh):
             ax.text(i, max(v) + (1.2 if ax is axc else 0.3), fmt.format(v.mean()), fontsize=6, color=txt[0],
                     ha="center", va="bottom")
             rows += [dict(task=tasks[i], measure=meas, seed=s, value=x) for s, x in zip(seeds, v)]
-        ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["blind", "random", "true"], fontsize=6.5)
+        ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["blind", "random", "original"], fontsize=6.5)
         ax.set_xlim(-0.6, 2.6)
     axc.scatter(1 + np.linspace(-0.15, 0.15, 3), own, s=7, facecolor="white", edgecolor=BLUE[0], lw=0.7, zorder=4)
     axc.text(1, own.max() + 1.5, "own\ngroups", fontsize=6, color=BT[0], ha="center", va="bottom", linespacing=0.9,
              bbox=dict(facecolor="white", edgecolor="none", pad=0.6), zorder=5)
     rows += [dict(task="random groups", measure="RDT features selective for its own groups at the switch (% of alive)",
                   seed=s, value=x) for s, x in zip(E.SEEDS_RDT, own)]
-    axc.set_ylim(0, 36); axc.set_yticks([0, 15, 30]); axc.set_ylabel("Features for the true\nsuperclasses (RDT, %)")
+    axc.set_ylim(0, 36); axc.set_yticks([0, 15, 30]); axc.set_ylabel("Features for the original\nsuperclasses (RDT, %)")
     axh.set_ylim(0, 6); axh.set_yticks([0, 2, 4, 6]); axh.set_ylabel("Head start (epochs)")
     for ax in (axc, axh):
         ax.text(1, -0.2, "20 pre-training epochs each", transform=ax.get_xaxis_transform(), fontsize=6, color=GT,
@@ -253,7 +253,7 @@ def panel_nesting(ax):
     D = pd.read_csv(G.RESULTS / "RDT_pace" / "curriculum_full_long.csv")
     rows = []
     for key, lab, c, ls in (("blind", "superclass-blind", AMBER[2], ":"), ("rand", "random groups", AMBER[1], "--"),
-                            ("true", "true superclasses", AMBER[0], "-")):
+                            ("true", "original superclasses", AMBER[0], "-")):
         x = D[(D.arm == key) & (D.epoch >= -15) & (D.epoch <= 0)]
         P = x.pivot(index="seed", columns="epoch", values="share_confined") * 100
         ep = P.columns.values + 20

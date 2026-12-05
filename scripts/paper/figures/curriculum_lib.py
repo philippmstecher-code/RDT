@@ -36,7 +36,7 @@ HELD_OUT = (256, 314)
 
 # controlled arms: (label, line style, bar style)
 ARMS = ("scratch", "sc_rand", "sc_true")
-ARM_LABEL = {"scratch": "Scratch", "sc_rand": "Random grouping", "sc_true": "True superclasses"}
+ARM_LABEL = {"scratch": "Scratch", "sc_rand": "Random grouping", "sc_true": "Original superclasses"}
 ARM_LS = {"scratch": ns.COND_LS["standard"], "sc_true": ns.COND_LS["between_sc"], "sc_rand": ns.COND_LS["random"]}
 ARM_LW = {"scratch": 0.9, "sc_true": 1.0, "sc_rand": 1.0}
 

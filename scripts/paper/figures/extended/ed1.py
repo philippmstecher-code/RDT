@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extended Data Fig. 1: reliable tracking, independent SAEs and SAE-free measures reproduce the developmental order.
 
-a    false births / deaths between two SAEs of the same checkpoint (9 standard runs; mean +- s.d.)
+a    false births / deaths between two SAEs of the same checkpoint (9 standard runs; mean +- s.d.), dots = runs
 b    within-checkpoint stable matches, bars in the order of a, dots = runs
 c    construction/refinement ratio (Tg-E + Ab-E)/max(Di-E, 1) (checks_lib.cr, as in Fig. 1c), log axis, two sub-axes
      sharing y: left, ResNet-18 seed 256 with shared SAE init (4x), independent SAE init, 8x SAE; right, ResNet-18
@@ -67,18 +67,23 @@ def title(ax, t, **kw):
 def panel_a(ax, R):
     x, w = np.arange(3), 0.36
     g = R.groupby("arch")
+    rng = np.random.default_rng(3)
     for off, col, c in ((-w / 2, "false_birth", FB), (w / 2, "false_death", FD)):
         m = [g[col].mean()[a] for a in ARCHS]
         s = [g[col].std(ddof=0)[a] for a in ARCHS]
         ax.bar(x + off, m, w, yerr=s, color=c, alpha=0.8, edgecolor="white", lw=0.3,
                error_kw=dict(ecolor="black", elinewidth=0.6, capsize=1.5, capthick=0.6))
+        for i, a in enumerate(ARCHS):
+            v = R[R.arch == a][col].values
+            ax.plot(i + off + rng.uniform(-0.08, 0.08, len(v)), v, "o", color="black", ms=2.0, alpha=0.55, mew=0,
+                    zorder=5)
     for yv in (2, 10):
         ax.axhline(yv, color="grey", ls="--", lw=0.5, alpha=0.6, zorder=0)
     ax.set_xticks(x)
     ax.set_xticklabels(ARCHS)
     ax.set_ylabel("False-positive rate (%)")
     ax.set_ylim(0, 21)
-    title(ax, "False births stay below 2%")
+    title(ax, "Mean false births stay below 2%")
     STORE["a_false_birth_mean_by_arch"] = {a: round(float(g.false_birth.mean()[a]), 2) for a in ARCHS}
 
 

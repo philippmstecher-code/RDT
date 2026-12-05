@@ -49,33 +49,38 @@ def draw_a(ax, runs, tiny):
     vals = []
     for lab, key in groups:
         if key == "tiny":
-            ini, fin, col = cr(tiny[0]), cr(tiny[-1]), ns.TINY
+            ini, fin, col, di, df = cr(tiny[0]), cr(tiny[-1]), ns.TINY, [], []
         else:
             rr = [r for r in runs if r["arch"] == key]
-            ini = float(np.mean([cr(r["pi"][0]) for r in rr]))
-            fin = float(np.mean([cr(r["pi"][-1]) for r in rr]))
-            col = ns.ARCH[key]
-        vals.append((lab, ini, fin, col))
+            di, df = [cr(r["pi"][0]) for r in rr], [cr(r["pi"][-1]) for r in rr]
+            ini, fin, col = float(np.mean(di)), float(np.mean(df)), ns.ARCH[key]
+        vals.append((lab, ini, fin, col, di, df))
     w = 0.3
-    for i, (lab, ini, fin, col) in enumerate(vals):
+    dot = dict(s=6, facecolor="white", edgecolor="#374151", linewidth=0.5, zorder=4)
+    for i, (lab, ini, fin, col, di, df) in enumerate(vals):
         ax.bar(i - w / 2, ini, w, color=col, alpha=0.35, edgecolor=col, lw=0.8, zorder=2)
         ax.bar(i + w / 2, fin, w, color=col, alpha=0.85, lw=0, zorder=2)
+        for x0, d in ((i - w / 2, di), (i + w / 2, df)):   # the runs behind each mean
+            if d:
+                ax.scatter(x0 + np.linspace(-0.08, 0.08, len(d)), d, **dot)
     ax.axhline(1, color="#555555", ls="--", lw=0.5, alpha=0.8, zorder=3)
     ax.set_yscale("log")
-    ax.set_ylim(0.38, 1e5)
+    ax.set_ylim(0.15, 3e5)
     plain_log_ticks(ax, [1, 10, 100, 1000, 10000, 100000])
     ax.set_xlim(-0.5, len(vals) - 0.5)
     ax.set_xticks(range(len(vals)))
     ax.set_xticklabels([v[0] for v in vals])
     ax.set_ylabel("(Tg-E + Ab-E) / Di-E ratio")
     ax.set_title("Construction / refinement ratio")
-    # direct labels: initial / final on the first group, final values in large type
-    ax.text(-w / 2, vals[0][1] * 1.35, "initial", ha="center", va="bottom", fontsize=6, color="#4B5563")
-    ax.text(w / 2, vals[0][2] * 5.5, "final", ha="center", va="bottom", fontsize=6, color="#4B5563")
-    for i, (lab, ini, fin, col) in enumerate(vals):
-        ax.text(i + w / 2 + 0.02, fin * 1.3, f"{fin:.2f}", ha="center", va="bottom", fontsize=7, fontweight="bold",
-                color=col)
-    return vals
+    for i, (lab, ini, fin, col, di, df) in enumerate(vals):   # final means, above the bar and its runs
+        ax.text(i + w / 2 + 0.02, max([fin] + df) * 1.45, f"{fin:.2f}", ha="center", va="bottom", fontsize=7,
+                fontweight="bold", color=col)
+    g = "#6B7280"
+    ax.legend([Patch(facecolor=g, alpha=0.35, edgecolor=g, lw=0.8), Patch(facecolor=g, alpha=0.85, lw=0),
+               Line2D([], [], marker="o", ls="none", ms=2.6, mfc="white", mec="#374151", mew=0.5)],
+              ["initial", "final", "run"], loc="upper right", frameon=False, fontsize=6, handlelength=1.2,
+              handletextpad=0.5, labelspacing=0.3, borderaxespad=0.2)
+    return [v[:4] for v in vals]
 
 
 def draw_b(ax, cifar, tin):

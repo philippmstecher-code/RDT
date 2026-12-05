@@ -1,0 +1,17 @@
+{
+  "title": "RDT: code for \"Scaffolded representation learning in deep networks\"",
+  "upload_type": "software",
+  "description": "Code and derived data for the paper \"Scaffolded representation learning in deep networks\". Representational Development Tracing (RDT) decomposes the representations of a network at every training checkpoint with sparse autoencoders, follows each feature across checkpoints and classifies its developmental events. The repository contains the RDT pipeline, the launchers of every experiment, the analyses, the derived data they produce, the Source Data, and the builders of every figure and table of the paper and its Supplementary Information.",
+  "creators": [
+    {"name": "Stecher, Philipp", "affiliation": "University of Tübingen, Carl Friedrich von Weizsäcker Center, Tübingen, Germany"},
+    {"name": "Radovanović, Sandro", "affiliation": "University of Belgrade, Faculty of Organizational Sciences, Belgrade, Serbia"},
+    {"name": "Sikimić, Vlasta", "affiliation": "Eindhoven University of Technology, Philosophy & Ethics Group, Industrial Engineering and Innovation Sciences, Eindhoven, Netherlands"},
+    {"name": "Kahle, Reinhard", "affiliation": "University of Tübingen, Carl Friedrich von Weizsäcker Center, Tübingen, Germany; Universidade Nova de Lisboa, DM & NovaMath, FCT, Caparica, Portugal"}
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": ["representation learning", "sparse autoencoders", "training dynamics", "deep learning"],
+  "related_identifiers": [
+    {"identifier": "10.6084/m9.figshare.34878825", "relation": "isSupplementedBy", "resource_type": "dataset"}
+  ]
+}

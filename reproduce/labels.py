@@ -15,7 +15,7 @@ _SEEDLESS = {
     "ab": "superclass-selective features", "ctrl": "matched features",
     "between": "noise across superclasses", "within": "noise within superclasses", "clean": "clean training",
     "matched": "noise across, matched similarity",
-    "sc_true": "true superclasses", "true": "true superclasses", "sc_true_K20": "true superclasses",
+    "sc_true": "original superclasses", "true": "original superclasses", "sc_true_K20": "original superclasses",
     "sc_rand": "random grouping", "rand": "random grouping", "sc_rand_K20": "random grouping",
     "sc_blind": "superclass-blind", "blind": "superclass-blind", "sc_blind_K20": "superclass-blind",
     "scratch_E30": "scratch",

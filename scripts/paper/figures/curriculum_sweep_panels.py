@@ -35,10 +35,10 @@ from fig_common import (REPO, RESULTS, SEEDS, RUNS_EXTENDED, DOT, ERR, REF, WIND
 CUR = RUNS_EXTENDED / "curriculum" / "lanes"
 SWEEP = REPO / "data" / "experiments" / "7885dc97-1062-4b2f-9999-61d63b93d097" / "lanes"
 K_CUR = 20  # superclass epochs of the controlled experiment
-ARM = {"sc_true": ("sc_true_K20_seed{}", "True superclasses", "-", "o"),
+ARM = {"sc_true": ("sc_true_K20_seed{}", "Original superclasses", "-", "o"),
        "sc_rand": ("sc_rand_K20_seed{}", "Random grouping", "--", "s"),
        "scratch": ("scratch_E30_seed{}", "Scratch", ":", "^")}
-ARM_SHORT = {"sc_true": "True", "sc_rand": "Random", "scratch": "Scratch"}
+ARM_SHORT = {"sc_true": "Original", "sc_rand": "Random", "scratch": "Scratch"}
 # Sweep-condition palette and markers
 COND = ["standard50", "switch_e05", "switch_e10", "switch_e15", "switch_e20", "switch_e25", "switch_e30"]
 CCOL = {"standard50": "#3B82F6", "switch_e05": "#6366F1", "switch_e10": "#8B5CF6", "switch_e15": "#A855F7",
@@ -368,7 +368,7 @@ def panel_d(ax, axr, seeds, arm_style=None, bar_color=None, bar_alpha=None):
     ax.annotate("", xy=(x_eq, cur0), xytext=(0, cur0), arrowprops=dict(arrow, arrowstyle="-|>", shrinkA=2.5, shrinkB=0),
                 zorder=5)
     ax.text(x_eq + 0.8, cur0 - 0.8, f"≈{x_eq:.0f} epochs", ha="left", va="top", fontsize=7, color=ERR)
-    ax.text(-0.3, 44.5, "True /\nrandom", ha="left", va="bottom", fontsize=7, color=sty["sc_true"][0])
+    ax.text(-0.3, 44.5, "Original /\nrandom", ha="left", va="bottom", fontsize=7, color=sty["sc_true"][0])
     ax.text(13.5, 40.5, "Scratch", ha="left", va="top", fontsize=7, color=sty["scratch"][0])
     ax.text(30, 11, f"n = {n_cur} seeds" + (f" (scratch {n_scr})" if n_scr != n_cur else ""), ha="right", va="bottom", fontsize=6, color=REF)
     ax.set_xlim(-1.5, 31)
@@ -409,8 +409,8 @@ def panel_d(ax, axr, seeds, arm_style=None, bar_color=None, bar_alpha=None):
     axr.set_yticks([])
     axr.spines["left"].set_visible(False)
     axr.set_xticks([-5, 0, 5, 10])
-    axr.set_xlabel("True − random (pp)")
-    axr.set_title("True vs random grouping,\nat the switch", fontsize=7)
+    axr.set_xlabel("Original − random (pp)")
+    axr.set_title("Original vs random grouping,\nat the switch", fontsize=7)
     return dict(head=head, cur0=cur0, scr0=scr0, x_eq=x_eq, rows=rows)
 
 

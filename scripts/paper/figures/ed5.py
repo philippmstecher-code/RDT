@@ -122,12 +122,12 @@ def main():
     ax.set_yticks([-0.25, 0, 0.25, 0.5, 0.75, 1.0])
     ax.set_ylabel("Spearman ρ", fontsize=6.5, labelpad=1)
     ax.tick_params(labelsize=6.2, pad=1.5)
-    ax.set_title("True superclasses vs\nrandom partitions", fontsize=6.3, pad=2.5, linespacing=1.1)
-    ax.text(3.0, 1.55, "% of random partitions\nbelow true", ha="center", va="top", fontsize=SMALL, color=DARK,
+    ax.set_title("Original superclasses vs\nrandom partitions", fontsize=6.3, pad=2.5, linespacing=1.1)
+    ax.text(3.0, 1.55, "% of random partitions\nbelow original", ha="center", va="top", fontsize=SMALL, color=DARK,
             linespacing=1.0)
     med_rnd = float(PT[PT.partition != "true"].rho_lead.median())
     ax.set_xlabel("Network", fontsize=6.5)
-    h = [Line2D([], [], marker="D", color=DARK, ls="none", ms=3.2, label="true superclasses"),
+    h = [Line2D([], [], marker="D", color=DARK, ls="none", ms=3.2, label="original superclasses"),
          Line2D([], [], marker="o", color=NULL_DOT, ls="none", ms=2.0, label=f"random partitions (median {med_rnd:.2f})")]
     ax.legend(handles=h, fontsize=SMALL, loc="lower left", handletextpad=0.3, borderaxespad=0.1, labelspacing=0.2)
     ns.panel(ax, "h", x=-0.10, y=1 + 10 / AH)

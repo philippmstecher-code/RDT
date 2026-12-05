@@ -2,7 +2,7 @@
 """Fig. 4: task-general and superclass features persist.
 
 a  construction/refinement mean-lifespan ratio per run (bars from zero, dashed parity line)
-b  Spearman rho of SSI and CSI with lifespan per run (bootstrap s.e.)
+b  Spearman rho of SSI and CSI with lifespan: architecture means (bars), s.e.m. over the three runs, runs as dots
 c  developmental persistence of the three exclusive cohorts (mean +- s.e.m. over seeds)
 d  task-general, superclass- and class-selective features per checkpoint (0-8), stacked, mean of the three
    standard runs per architecture (CENSUS_exclusive/census_exclusive_per_checkpoint.csv)
@@ -77,29 +77,31 @@ def draw_a(ax, runs):
 
 
 def draw_b(ax, runs):
-    x = np.arange(len(runs))
-    w = 0.36
-    lo_all = []
-    for k, off, lab in (("ssi", -w / 2, "SSI–lifespan"), ("csi", w / 2, "CSI–lifespan")):
-        col = ns.INDEX[k.upper()]
-        rr = np.array([r["rho"][k]["rho"] for r in runs])
-        se = np.array([r["rho"][k]["se"] for r in runs])
-        ax.bar(x + off, rr, width=w, color=col, alpha=ns.FILL_ALPHA, lw=0, label=lab,
-               yerr=se, ecolor=ERR, capsize=2.0, error_kw={"linewidth": 0.6, "capthick": 0.7})
-        for i, r in enumerate(runs):
-            s = p_stars(r["rho"][k]["p"])
-            if k == "ssi":
-                ax.text(x[i] + off, max(rr[i] + se[i], 0) + 0.008, s, ha="center", va="bottom", fontsize=6)
-            else:
-                ax.text(x[i] + off, min(rr[i] - se[i], 0) - 0.006, s, ha="center", va="top", fontsize=6)
-            lo_all.append(min(rr[i] - se[i], 0))
+    """Architecture means of the per-run Spearman rho (bars), s.e.m. over the three runs (error bars), runs as dots;
+    same idiom as panel c."""
+    wb = 0.3
+    offs = {"ssi": -wb / 2, "csi": wb / 2}
+    labs = {"ssi": "SSI\u2013lifespan", "csi": "CSI\u2013lifespan"}
+    for ai, arch in enumerate(ARCHS):
+        rs = [r for r in runs if r["arch"] == arch]
+        for k in ("ssi", "csi"):
+            col = ns.INDEX[k.upper()]
+            v = np.array([r["rho"][k]["rho"] for r in rs])
+            m, sem = v.mean(), v.std(ddof=1) / np.sqrt(len(v))
+            xc = ai + offs[k]
+            ax.bar(xc, m, width=wb, color=col, alpha=ns.FILL_ALPHA, lw=0, label=labs[k] if ai == 0 else None)
+            ax.errorbar(xc, m, yerr=sem, color=ERR, capsize=2.0, lw=0.6, capthick=0.7, zorder=4)
+            ax.scatter(xc + np.linspace(-0.08, 0.08, len(v)), v, s=10, color=col, edgecolors="white", linewidths=0.5,
+                       zorder=5)
     ax.axhline(0, color="black", lw=0.5)
-    sep_lines(ax)
-    run_ticks(ax, runs)
+    ax.set_xticks(range(len(ARCHS)))
+    ax.set_xticklabels(ARCHS)
+    ax.set_xlim(-0.5, 2.5)
+    lo = min(min(r["rho"]["csi"]["rho"] - r["rho"]["csi"]["se"], 0) for r in runs)
     hi = max(max(r["rho"]["ssi"]["rho"] + r["rho"]["ssi"]["se"] for r in runs), 0.05)
-    ax.set_ylim(min(lo_all) - 0.07, hi + 0.04)
+    ax.set_ylim(lo - 0.07, hi + 0.04)
     ax.set_ylabel("Spearman rho")
-    ax.set_title("Selectivity–lifespan correlation")
+    ax.set_title("Selectivity\u2013lifespan correlation")
     n_pos = sum(r["rho"]["ssi"]["rho"] > 0 for r in runs)
     n_neg = sum(r["rho"]["csi"]["rho"] < 0 for r in runs)
     n_neg_sig = sum(r["rho"]["csi"]["rho"] < 0 and r["rho"]["csi"]["p"] < 0.05 for r in runs)

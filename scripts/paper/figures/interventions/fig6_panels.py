@@ -102,7 +102,7 @@ def panel_a(ax):
         tc = {ns.BLUE[0]: ns.BLUE_TXT[0], ns.BLUE[1]: ns.BLUE_TXT[1], ns.BLUE[2]: ns.BLUE_TXT[1],
               ns.BLUE[3]: ns.BLUE_TXT[1]}.get(c, GT)
         ends.append((m[-1], lab, tc))
-        rows += [dict(lane=lane, measure=("true superclasses" if col == "census_genuine" else "own random groups"),
+        rows += [dict(lane=lane, measure=("original superclasses" if col == "census_genuine" else "own random groups"),
                       seed=int(sd), epoch=int(e), pct_of_alive=v) for sd, r in P.iterrows() for e, v in r.items()]
         print(f"[a] {lane} {col} epoch 20: mean {P[20].mean():.1f}, range {P[20].min():.1f}-{P[20].max():.1f} "
               f"(seeds {sorted(P.index.tolist())}); epoch 5 mean {P[5].mean():.1f}")
@@ -112,7 +112,7 @@ def panel_a(ax):
     ax.set_ylim(-1, 36)
     ax.set_yticks([0, 10, 20, 30])
     ax.set_xlabel("Pre-training epoch\n(scratch: fine-class epoch)", linespacing=1.0)
-    ax.set_ylabel("Features selective for the\ntrue superclasses (% of alive)")
+    ax.set_ylabel("Features selective for the\noriginal superclasses (% of alive)")
     ax.set_title("Pre-training builds the coarse structure,\neven from labels that do not describe it",
                  fontsize=7, pad=3)
     SRC["a"] = pd.DataFrame(rows)

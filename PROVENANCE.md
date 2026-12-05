@@ -317,7 +317,7 @@ Traced: the value was located in the producer's output. Inferred: the producer w
 
 ## Values compiled by hand
 
-- Methods and Data availability: run count (178), training hours and storage, compiled from run logs and disk usage.
+- Methods and Data availability: run count (198), training hours and storage, compiled from run logs and disk usage.
 - Extended Data Table 1 rows for redrawn random directions, placement given and superclass-blind pre-training: values from the runs' devtrain_metrics.json (`scripts/paper/edtable1_runs_all.py` reproduces the per-run values).
 - Results, first section, sign test: P = 0.5⁹ (nine of nine runs, one-sided).
 - Supplementary Table 2: χ²₁ and the hazard-ratio 95% CI derived from the stored Peto hazard ratio and P (χ² = χ²₁⁻¹(P), s.e. = |ln HR|/χ).

@@ -208,12 +208,12 @@ def panel_k30(axc, axl):
     axl.set_ylabel("Head start (epochs)")
     for a_ in (axc, axl):
         a_.set_xlabel("Pre-training (epochs)")
-    rows = [dict(measure="RDT features selective for the true superclasses at the switch (% of alive)",
+    rows = [dict(measure="RDT features selective for the original superclasses at the switch (% of alive)",
                  task=t, pretrain_epochs=k, seed=s, value=x)
-            for t, k, v in (("true superclasses", 20, c20), ("true superclasses", 30, c30),
+            for t, k, v in (("original superclasses", 20, c20), ("original superclasses", 30, c30),
                             ("random grouping", 20, r20), ("random grouping", 30, r30))
             for s, x in zip(SEEDS_RDT, v)]
-    rows += [dict(measure="head start after one fine-class epoch (epochs)", task="true superclasses",
+    rows += [dict(measure="head start after one fine-class epoch (epochs)", task="original superclasses",
                   pretrain_epochs=k, seed=s, value=x) for k, v in ((20, l20), (30, l30)) for s, x in zip(SEEDS, v)]
     SRC["b"] = pd.DataFrame(rows)
     print(f"[b] census true {c20.round(1).tolist()} -> {c30.round(1).tolist()} ({c20.mean():.1f} -> {c30.mean():.1f}); "
@@ -233,7 +233,7 @@ def panel_labels(ax):
              ("random groups", 5, five_label("rand5"), ns.AMBER[2], "hatch"),
              ("whole superclasses", 5, five_label("sup5"), ns.AMBER[2], "fill"),
              ("random grouping", 20, np.array([lead1("sc_rand", s) for s in SEEDS]), ns.AMBER[1], "hatch"),
-             ("true superclasses", 20, np.array([lead1("sc_true", s) for s in SEEDS]), ns.AMBER[0], "fill")]
+             ("original superclasses", 20, np.array([lead1("sc_true", s) for s in SEEDS]), ns.AMBER[0], "fill")]
     xs = [0, 1, 2, 3.6, 4.6]
     rows, w = [], 0.72
     for x, (lab, n, v, c, st) in zip(xs, tasks):
@@ -265,7 +265,7 @@ def panel_labels(ax):
     P = D.pivot(index="seed", columns="task", values="head_start")
     st = [L.paired(P[a] - P[b], f"{a} - {b}") for a, b in
           (("whole superclasses", "random groups"), ("whole superclasses", "superclass-blind"),
-           ("random groups", "superclass-blind"), ("true superclasses", "whole superclasses"),
+           ("random groups", "superclass-blind"), ("original superclasses", "whole superclasses"),
            ("random grouping", "random groups"))]
     SRC["c"], SRC["c_stats"] = D, pd.DataFrame(st)
     print("[c] " + "; ".join(f"{r['contrast']}: {r['mean']:.2f} ({r['ci_lo']:.2f}-{r['ci_hi']:.2f}) {r['n_pos']}/5"
@@ -408,7 +408,7 @@ def key(fig, y, H, blind):
     arms = [(Line2D([], [], color=k, ls="-", lw=LW), Patch(fc=k, ec=k, alpha=0.85, lw=0.8)),
             (Line2D([], [], color=k, ls="--", lw=LW), Patch(fc=k, ec=k, alpha=0.45, hatch=L.HATCH, lw=0.8)),
             (Line2D([], [], color=SCR["color"], ls="-", lw=SCR["lw"]), Patch(fc="white", ec=SCR["color"], lw=0.8))]
-    labels = ["true superclasses", "random grouping", "scratch (no pre-training)"]
+    labels = ["original superclasses", "random grouping", "scratch (no pre-training)"]
     if blind:
         arms.insert(2, (Line2D([], [], color=k, ls=":", lw=LW),))
         labels.insert(2, "superclass-blind task")

@@ -147,6 +147,8 @@ def panel_c(ax):
                 ax.bar(xb, m, width=w, color=hue, alpha=ALPHA, lw=0, zorder=2)
             ax.errorbar(xb, m, yerr=[[m - lo], [hi - m]], fmt="none", ecolor=L.ERR, elinewidth=0.7, capsize=1.6,
                         capthick=0.7, zorder=3)
+            ax.scatter(xb + np.linspace(-0.09, 0.09, len(v)), v, s=5, color=hue, edgecolors="white", linewidths=0.4,
+                       zorder=4)                     # seeds
             rows.append(dict(condition=c, process="Di-E" if col == "di_frac" else "Ab-E", mean=m, ci_lo=lo, ci_hi=hi,
                              n=len(v), seeds=";".join(str(s) for s in Fk[Fk.condition == c].seed)))
     st = Fk[Fk.condition == "standard"]
@@ -181,6 +183,8 @@ def panel_d(ax):
             ax.bar(x, m, width=0.62, color=col, alpha=ALPHA, lw=0, zorder=2)
         ax.errorbar(x, m, yerr=[[m - lo], [hi - m]], fmt="none", ecolor=L.ERR, elinewidth=0.7, capsize=1.6,
                     capthick=0.7, zorder=3)
+        ax.scatter(x + np.linspace(-0.17, 0.17, len(d)), d.values, s=5, color=col, edgecolors="white", linewidths=0.4,
+                   zorder=4)                         # seeds
         rel = 100 * (d / std.loc[d.index] - 1)
         rm, rlo, rhi = L.t_ci(rel.values) if c != "standard" else (0.0, 0.0, 0.0)
         rows.append(dict(condition=c, n=len(d), alive_per_layer_mean=m, ci_lo=lo, ci_hi=hi,

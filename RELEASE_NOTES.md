@@ -25,3 +25,22 @@ matches the published Source Data.
   system, and the job database (`rcx.db`) stores each run's configuration.
 - A few totals in Extended Data Table 1 and the Methods (training hours, storage) were compiled from run logs; the
   per-run values are in `source_data/Source_Data_Extended_Data_Table1.xlsx`.
+
+## Version 1.0.0
+
+The version archived with the paper. Since the first public commits (November 2026):
+
+- Fig. 4b and Extended Data Fig. 1a draw every run as a dot (`scripts/paper/figures/fig4.py`,
+  `scripts/paper/figures/extended/ed1.py`); the values are unchanged. The title of Extended Data Fig. 1a names the
+  mean ("Mean false births stay below 2%").
+- Fig. 2a draws the three runs behind each bar as dots, with a key in place of the words over the first pair of
+  bars (`scripts/paper/figures/fig2.py`); the bars and the printed values are unchanged.
+- Supplementary Fig. 3c,d draw every seed as a dot (`scripts/paper/figures/extended/supp3.py`); the values are
+  unchanged.
+- The 20 superclasses that CIFAR-100 defines are called "original superclasses" in the labels of Fig. 6 and Extended
+  Data Figs 5 and 9 and in the names of conditions and measures in their Source Data. Dictionary keys, column names
+  and file names keep `true`.
+- The Source Data workbooks in `source_data/` quote the figure legends of the paper.
+- `source_data/Source_Data_Supplementary_Table3.xlsx` holds the data of the paper's Supplementary Data 1 (the
+  per-run correlations behind Supplementary Table 3).
+- `PROVENANCE.md` gives the paper's run count (198).
