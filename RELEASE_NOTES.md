@@ -28,7 +28,7 @@ matches the published Source Data.
 
 ## Version 1.0.0
 
-The version archived with the paper. Since the first public commits (November 2026):
+Since the first public commits (November 2026):
 
 - Fig. 4b and Extended Data Fig. 1a draw every run as a dot (`scripts/paper/figures/fig4.py`,
   `scripts/paper/figures/extended/ed1.py`); the values are unchanged. The title of Extended Data Fig. 1a names the
@@ -44,3 +44,8 @@ The version archived with the paper. Since the first public commits (November 20
 - `source_data/Source_Data_Supplementary_Table3.xlsx` holds the data of the paper's Supplementary Data 1 (the
   per-run correlations behind Supplementary Table 3).
 - `PROVENANCE.md` gives the paper's run count (198).
+
+## Version 1.0.1
+
+The version archived with the paper. In `PROVENANCE.md`, the table "Numbers in the text" names the sections and
+paragraphs of the paper as published. Code, derived data, figures and Source Data are those of version 1.0.0.

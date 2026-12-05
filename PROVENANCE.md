@@ -237,37 +237,37 @@ Traced: the value was located in the producer's output. Inferred: the producer w
 | Section | Producer | Status |
 |---|---|---|
 | Abstract; Introduction; Methods (Training and checkpoint capture, last sentence) | `scripts/paper/figures/edtable1_scan.py` | traced |
-| Abstract; Results: Damaging the scaffold slows fine-grained learning (specificity paragraph); Fig. 5 legend b | `scripts/paper/figures/interventions/fig5.py` | traced |
+| Results: Damaging the scaffold slows fine-grained learning (specificity paragraph); Fig. 5 legend b | `scripts/paper/figures/interventions/fig5.py` | traced |
 | Results: Networks construct before they refine (para 2); Discussion ("outnumbered 69:1"); Fig. 1 legend c | `scripts/paper/figures/fig1.py` | traced |
 | Results: Networks construct before they refine (Granger paragraph); Extended Data Fig. 2 legend a | `scripts/paper/figures/extended/ed2_panels.py` | traced |
-| Results: The developmental sequence is determined by the data (para 1); Extended Data Fig. 3 legend | `scripts/paper/figures/extended/ed3.py` | inferred |
-| Results: The developmental sequence is determined by the data (Tiny ImageNet) | `scripts/paper/figures/fig2.py` | traced |
-| Results: The developmental sequence is determined by the data (para 3); Methods (Cross-architecture, last sentence); SI Superclass share of between-class variance; ED 1 legend g,h | `scripts/paper/figures/extended/ed1.py` | traced |
-| Results: The developmental sequence is determined by the data (timing paragraph); ED 5 legend; SI Mode strength and learning timing | `scripts/paper/figures/ed5.py` | traced |
+| Results: The developmental sequence is determined by data, not architecture (para 1); Extended Data Fig. 3 legend | `scripts/paper/figures/extended/ed3.py` | inferred |
+| Results: The developmental sequence is determined by data, not architecture (Tiny ImageNet) | `scripts/paper/figures/fig2.py` | traced |
+| Results: The developmental sequence is determined by data, not architecture (para 3); Methods (Cross-architecture, last sentence); SI Superclass share of between-class variance; ED 1 legend g,h | `scripts/paper/figures/extended/ed1.py` | traced |
+| Results: The developmental sequence is determined by data, not architecture (para 3, timing); ED 5 legend; SI Mode strength and learning timing | `scripts/paper/figures/ed5.py` | traced |
 | Fig. 2 legend b; Extended Data Fig. 4 legend | `scripts/paper/si_source_files.py` | inferred |
-| Results: The scaffold begins to form during a brief window of maximal plasticity; Fig. 3 legend b | `scripts/paper/figures/fig3.py` | traced |
-| Results: The scaffold outlives the features built on it; Fig. 4 legend; Methods (Feature survival analysis, Spearman/records) | `scripts/paper/figures/fig4.py` | traced |
-| Results: The scaffold outlives the features built on it (birth-matched sentence); Supplementary Table 2; ED 1 legend c (50/200 epochs) | `scripts/paper/fig4_stored_sai.py` | traced |
+| Results: The coarse scaffold begins to form during a brief window of maximal plasticity; Fig. 3 legend b | `scripts/paper/figures/fig3.py` | traced |
+| Results: Task-general features anchor the representational hierarchy; Fig. 4 legend; Methods (Feature survival analysis, Spearman/records) | `scripts/paper/figures/fig4.py` | traced |
+| Results: Task-general features anchor the representational hierarchy (birth-matched sentence); Supplementary Table 2; ED 1 legend c (50/200 epochs) | `scripts/paper/fig4_stored_sai.py` | traced |
 | Methods: Feature survival analysis (log-rank) | `scripts/paper/survival_logrank.py` | traced |
 | Results: Damaging the scaffold (design paragraph); Methods: Suppression / Acquisition blocking; SI Suppression, re-encoding and acquisition blocking (design) | `scripts/run_scaffold_lesion_experiment.py` | traced |
 | Results: Damaging the scaffold (specificity paragraph); Fig. 5 legend a | `scripts/paper/figures/interventions/fig5.py` | traced |
-| Results: Damaging the scaffold (specificity paragraph, "6.7 percentage points"); ED 7 legend d; SI Suppression/blocking (accuracy given the true superclass); Supplementary Note 3 (standard contrasts) | `scripts/paper/oracle_within.py` | traced |
-| Results: Damaging the scaffold ("as much where the two blocks match exactly"); ED 7 legend c; SI Suppression/blocking (jointly matched and layer3+ pair, redrawn random directions) | `scripts/paper/gradjoint_analysis.py` | traced |
-| Results: Damaging the scaffold (asymmetry paragraph, random grouping); Fig. 5 legend c | `scripts/paper/asymmetry_rdt.py` | traced |
+| ED 7 legend d ("6.7 percentage points"); SI Suppression/blocking (accuracy given the true superclass); Supplementary Note 3 (standard contrasts) | `scripts/paper/oracle_within.py` | traced |
+| Results: Damaging the scaffold ("including where both blocks were exactly matched"); ED 7 legend c; SI Suppression/blocking (jointly matched and layer3+ pair, redrawn random directions) | `scripts/paper/gradjoint_analysis.py` | traced |
+| Results: Damaging the scaffold (asymmetry paragraph); Fig. 5 legend c | `scripts/paper/asymmetry_rdt.py` | traced |
 | Fig. 5 legend c (random grouping share) | `scripts/paper/randgroup_specificity.py` | inferred |
-| Results: Damaging the scaffold (asymmetry paragraph, SAE-free read-out); ED 7 legend a,e | `scripts/paper/figures/interventions/ed7.py` | inferred |
-| Results: Damaging the scaffold (release sentence); ED 7 legend h | `scripts/paper/figures/interventions/ed7.py` | inferred |
+| ED 7 legend a,e (read-out without sparse autoencoders) | `scripts/paper/figures/interventions/ed7.py` | inferred |
+| ED 7 legend h (release) | `scripts/paper/figures/interventions/ed7.py` | inferred |
 | Results: Damaging the scaffold (nesting paragraph); Fig. 5 legend d; Methods: Controlled curriculum (confined definition); SI Epochs behind, confined class features and the clean curve | `scripts/paper/rdt_pace.py` | traced |
 | Fig. 5 legend d (own-superclass activity) | `scripts/paper/rdt_completion_patterns.py` | traced |
-| Results: Damaging the scaffold (label-noise sentence); ED 8 legend h; SI Suppression/blocking (Noise fitting of class-selective features) | `scripts/paper/noise_fit_features.py` | traced |
-| Results: Damaging the scaffold (placement sentence); Supplementary Note 3 | `scripts/paper/placement_given_analysis.py` | traced |
-| Results: Building the scaffold in advance (design, head start and dose-response paragraphs); Fig. 6 legends a–c | `scripts/paper/figures/interventions/fig6.py` | traced |
+| Results: Damaging the scaffold (label-noise paragraph); ED 8 legend h; SI Suppression/blocking (Noise fitting of class-selective features) | `scripts/paper/noise_fit_features.py` | traced |
+| Supplementary Note 3 (placement) | `scripts/paper/placement_given_analysis.py` | traced |
+| Abstract (head start); Results: Building the scaffold in advance (paras 1 and 2); Fig. 6 legends a–c | `scripts/paper/figures/interventions/fig6.py` | traced |
 | Fig. 6 legend c (30-epoch census) | `scripts/paper/rdt_census_k30.py` | traced |
-| Results: Building the scaffold in advance (specificity and source paragraphs); Discussion ("four epochs ahead ... under one"); Fig. 6 legend d; Supplementary Note 4 (head start) | `scripts/paper/figures/interventions/fig6.py` | traced |
+| Results: Building the scaffold in advance (paras 3 and 4); Discussion (para 3, curriculum learning); Fig. 6 legend d; Supplementary Note 4 (head start) | `scripts/paper/figures/interventions/fig6.py` | traced |
 | Extended Data Fig. 9b; Supplementary Note 4 (label count) | `scripts/paper/rand5_pretrain_analysis.py` | traced |
 | Extended Data Fig. 9a (per-epoch reference); Supplementary Note 4 (blind-arm measures) | `scripts/paper/blind_pretrain_analysis.py` | traced |
 | Supplementary Note 4 (frozen read-outs at the switch) | `scripts/paper/blind_frozen_readout.py` | traced |
-| Results: Building the scaffold in advance (nesting paragraph); Fig. 6 legend e | `scripts/paper/figures/interventions/fig6.py` | traced |
+| Results: Building the scaffold in advance (para 5, nesting); Fig. 6 legend e | `scripts/paper/figures/interventions/fig6.py` | traced |
 | Fig. 6 legend e (after 30 pre-training epochs) | `scripts/paper/rdt_pace_curriculum_k30.py` | traced |
 | Discussion; Supplementary Note 1 | `scripts/paper/simclr_analysis.py` | traced |
 | Methods: Training and checkpoint capture; SI Activation extraction; SI Training, decomposition and event classification | `scripts/paper/figures/edtable1_scan.py` | traced |
