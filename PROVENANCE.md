@@ -240,10 +240,10 @@ Traced: the value was located in the producer's output. Inferred: the producer w
 | Results: Damaging the scaffold slows fine-grained learning (specificity paragraph); Fig. 5 legend b | `scripts/paper/figures/interventions/fig5.py` | traced |
 | Results: Networks construct before they refine (para 2); Discussion ("outnumbered 69:1"); Fig. 1 legend c | `scripts/paper/figures/fig1.py` | traced |
 | Results: Networks construct before they refine (Granger paragraph); Extended Data Fig. 2 legend a | `scripts/paper/figures/extended/ed2_panels.py` | traced |
-| Results: The developmental sequence is determined by data, not architecture (para 1); Extended Data Fig. 3 legend | `scripts/paper/figures/extended/ed3.py` | inferred |
-| Results: The developmental sequence is determined by data, not architecture (Tiny ImageNet) | `scripts/paper/figures/fig2.py` | traced |
-| Results: The developmental sequence is determined by data, not architecture (para 3); Methods (Cross-architecture, last sentence); SI Superclass share of between-class variance; ED 1 legend g,h | `scripts/paper/figures/extended/ed1.py` | traced |
-| Results: The developmental sequence is determined by data, not architecture (para 3, timing); ED 5 legend; SI Mode strength and learning timing | `scripts/paper/figures/ed5.py` | traced |
+| Results: The developmental sequence is determined by data (para 1); Extended Data Fig. 3 legend | `scripts/paper/figures/extended/ed3.py` | inferred |
+| Results: The developmental sequence is determined by data (Tiny ImageNet) | `scripts/paper/figures/fig2.py` | traced |
+| Results: The developmental sequence is determined by data (para 3); Methods (Cross-architecture, last sentence); SI Superclass share of between-class variance; ED 1 legend g,h | `scripts/paper/figures/extended/ed1.py` | traced |
+| Results: The developmental sequence is determined by data (para 3, timing); ED 5 legend; SI Mode strength and learning timing | `scripts/paper/figures/ed5.py` | traced |
 | Fig. 2 legend b; Extended Data Fig. 4 legend | `scripts/paper/si_source_files.py` | inferred |
 | Results: The coarse scaffold begins to form during a brief window of maximal plasticity; Fig. 3 legend b | `scripts/paper/figures/fig3.py` | traced |
 | Results: Task-general features anchor the representational hierarchy; Fig. 4 legend; Methods (Feature survival analysis, Spearman/records) | `scripts/paper/figures/fig4.py` | traced |
@@ -307,7 +307,7 @@ Traced: the value was located in the producer's output. Inferred: the producer w
 | SI Supplementary Methods: Superclass assignment and accuracy given the true superclass | `scripts/paper/oracle_within.py` | traced |
 | SI Supplementary Methods: Epochs behind, confined class features and the clean curve | `scripts/paper/placement_curve.py` | traced |
 | SI Supplementary Methods: Targeted removal of superclass-selective features | `scripts/paper/routing_heldout.py` | traced |
-| SI Supplementary Methods: Linear read-outs and withheld-class read-out | `scripts/paper/curriculum_probe.py` | traced (withheld-class read-out inferred) |
+| SI Supplementary Methods: Linear read-outs | `scripts/paper/curriculum_probe.py` | traced |
 | SI Supplementary Note 2 (first paragraph) | `scripts/paper/feature_origins_stored.py` | traced |
 | SI Supplementary Note 2 (redundancy) | `scripts/paper/redundancy.py` | traced |
 | SI Supplementary Note 2 (epoch-by-epoch ancestry paragraph) | `scripts/paper/lineage/ancestry.py` | traced |

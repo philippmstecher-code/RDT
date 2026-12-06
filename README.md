@@ -112,7 +112,10 @@ Builders marked "this repository" run from `analysis_outputs/paper/` alone. The 
 (<https://doi.org/10.6084/m9.figshare.34878825>; `rdt_per_run_data.zip`, 3.9 GB unpacked). Unpack it anywhere and set `RDT_DATA` to the unpacked folder
 (`rdt_per_run_data/`); the scripts read the core runs from `$RDT_DATA/core`, the intervention and control runs from
 `$RDT_DATA/extended` (default `RDT_DATA=/data/rdt`), and `reproduce/figures.sh` links the runs of
-`$RDT_DATA/repository/data/experiments` into `data/experiments`. Checkpoints and stored activations (1.1 TB) are
+`$RDT_DATA/repository/data/experiments` into `data/experiments`. Version 2 of the record adds two archives that
+unpack into the same folder: the networks and sparse autoencoders of the nine standard runs
+(`rdt_networks_standard_runs.zip`) and the final trained network of 177 further runs (`rdt_networks_final.zip`);
+their README files give the loading code. The other checkpoints and the stored activations (1.1 TB in total) are
 available from the corresponding author on request.
 
 ## Experiments

@@ -323,9 +323,11 @@ def build_rows(runs):
                     "branch_epoch": r.get("branch_epoch", ""),
                     "checkpoints": len(d) if d else n_ck[0],
                     # completed epochs at each distinct checkpoint (391 updates per CIFAR-100 epoch at batch 128;
-                    # branched runs count from their branch epoch)
-                    "checkpoint_epochs_completed": " ".join(
-                        f"{r.get('branch_epoch', 0) + u / 391:.4g}" for u in d) if d else "",
+                    # branched runs count from their branch epoch). SimCLR ran at batch 256 (195 updates per epoch):
+                    # its epochs come from the stored checkpoint folders.
+                    "checkpoint_epochs_completed": (
+                        " ".join(str(e) for e in r["ckpt_epochs"]) if r["key"] == "ssl|simclr" else
+                        " ".join(f"{r.get('branch_epoch', 0) + u / 391:.4g}" for u in d)) if d else "",
                     "interval_min_updates": min(gaps) if gaps else "", "interval_max_updates": max(gaps) if gaps else "",
                     "sae_expansion": f"{r['sae_expansion']}x" if r["sae_expansion"] else "none",
                     "val_acc_final": (round(r["final_val"], 2) if r.get("final_val") is not None else

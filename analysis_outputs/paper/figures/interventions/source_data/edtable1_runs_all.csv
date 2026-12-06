@@ -11,9 +11,9 @@ run,section,purpose,experiment,condition,architecture,params_M,dataset,seed,epoc
 10,1–4,Second dataset (Fig. 2),Cross-dataset,200 classes,ResNet-18,11.2,Tiny ImageNet,42,50,,9,,,,4x,53.0
 11,1–4,Other SAEs (ED Fig. 1c),Ablations,SAE expansion 8×,ResNet-18,11.2,CIFAR-100,256,50,,11,0 0.8261 1.777 2.68 3.826 5.923 10.05 19.1 29.78 42.53 50,323.0,4988.0,8x,58.97
 12,1–4,Other SAEs (ED Fig. 1c),Ablations,Independent SAE seed,ResNet-18,11.2,CIFAR-100,256,50,,11,0 0.8261 1.777 2.68 3.826 5.923 10.05 19.1 29.78 42.53 50,323.0,4988.0,4x,58.97
-13,1–4,No labels (Supp. Note 1),Self-supervised,SimCLR,ResNet-18,11.2,CIFAR-100,7,100,,15,0 0.4987 0.9974 1.496 2.494 4.987 9.974 14.96 19.95 24.94 29.92 34.91 39.9 44.88 49.87,195.0,1950.0,none,
-14,1–4,No labels (Supp. Note 1),Self-supervised,SimCLR,ResNet-18,11.2,CIFAR-100,42,100,,15,0 0.4987 0.9974 1.496 2.494 4.987 9.974 14.96 19.95 24.94 29.92 34.91 39.9 44.88 49.87,195.0,1950.0,none,
-15,1–4,No labels (Supp. Note 1),Self-supervised,SimCLR,ResNet-18,11.2,CIFAR-100,137,100,,15,0 0.4987 0.9974 1.496 2.494 4.987 9.974 14.96 19.95 24.94 29.92 34.91 39.9 44.88 49.87,195.0,1950.0,none,
+13,1–4,No labels (Supp. Note 1),Self-supervised,SimCLR,ResNet-18,11.2,CIFAR-100,7,100,,15,0 1 2 3 5 10 20 30 40 50 60 70 80 90 100,195.0,1950.0,none,
+14,1–4,No labels (Supp. Note 1),Self-supervised,SimCLR,ResNet-18,11.2,CIFAR-100,42,100,,15,0 1 2 3 5 10 20 30 40 50 60 70 80 90 100,195.0,1950.0,none,
+15,1–4,No labels (Supp. Note 1),Self-supervised,SimCLR,ResNet-18,11.2,CIFAR-100,137,100,,15,0 1 2 3 5 10 20 30 40 50 60 70 80 90 100,195.0,1950.0,none,
 16,1–4,Long training (ED Fig. 1c),Ablations,200 epochs,ResNet-18,11.2,CIFAR-100,42,200,,11,0 0.8747 1.632 2.875 4.437 7.34 11.19 23.05 74.15 157.2 200,296.0,32491.0,4x,60.93
 17,1–4,"Reliance on task-general features (ED Fig. 2e,f)",Task-general base,Nothing removed,ResNet-18,11.2,CIFAR-100,7,15,5.0,10,,391.0,391.0,none,42.05
 18,1–4,"Reliance on task-general features (ED Fig. 2e,f)",Task-general base,Nothing removed,ResNet-18,11.2,CIFAR-100,42,15,5.0,10,,391.0,391.0,none,43.54

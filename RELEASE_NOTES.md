@@ -47,5 +47,18 @@ Since the first public commits (November 2026):
 
 ## Version 1.0.1
 
-The version archived with the paper. In `PROVENANCE.md`, the table "Numbers in the text" names the sections and
-paragraphs of the paper as published. Code, derived data, figures and Source Data are those of version 1.0.0.
+In `PROVENANCE.md`, the table "Numbers in the text" names the sections and paragraphs of the paper as published.
+Code, derived data, figures and Source Data are those of version 1.0.0.
+
+## Version 1.0.2
+
+The version archived with the paper.
+
+- Source Data of Extended Data Table 1, column `checkpoint_epochs_completed`, the three SimCLR runs (runs 13–15):
+  the cells give the epochs of the stored checkpoints (0, 1, 2, 3, 5 and every ten epochs to 100). They had shown
+  half these values, because the column divides weight updates by the 391 updates of an epoch at batch 128 and
+  SimCLR ran at batch 256. `scripts/paper/figures/edtable1_scan.py`, the two per-run tables under
+  `analysis_outputs/paper/figures/` and `source_data/Source_Data_Extended_Data_Table1.xlsx` follow. No other cell,
+  no figure and no number of the paper changes.
+- `PROVENANCE.md` names Results section 2 and the Supplementary Methods on linear read-outs as in the paper.
+- `README.md` names the two network archives that version 2 of the data record adds.
